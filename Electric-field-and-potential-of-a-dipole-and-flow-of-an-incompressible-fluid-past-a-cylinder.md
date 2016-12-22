@@ -61,7 +61,7 @@ lines = np.append(lines,-lines)
 lines.sort()
 pp.theContours(ax[0],x,y,psi,levs=lines)
 
-pp.printer(fig,'fields and streams',onscreen=True)
+pp.printer(fig,'fields and streams')
 
 ```
 
