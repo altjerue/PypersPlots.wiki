@@ -5,9 +5,7 @@ import numpy as np
 import colorcet as cc
 import PypersPlots as pp
 
-pp.latexify(1.5)
-
-fig,ax = pp.initPlot(ncols=2)
+fig,ax = pp.initPlot(ncols=2,fscale=1.5)
 
 ### Here we plot the electric potential and field ###
 a=0.2
