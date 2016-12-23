@@ -1,6 +1,6 @@
 The following example corresponds to data obtained from 1D internal shocks simulations. For more info see to our [paper](https://arxiv.org/abs/1612.06383).
 
-``` python-traceback
+``` python
 import numpy as np
 import PypersPlots as pp
 from matplotlib.offsetbox import AnchoredText
