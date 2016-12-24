@@ -25,4 +25,4 @@ pp.decor(grid[0],xlabel=r"$\mathcal{X}$",ylabel=r"$\mathcal{Y}$")
 pp.decor(grid[1],xlabel=r"$\mathcal{X}$")
 pp.printer(fig,'gradient')
 ```
-![](README_figs/sL_sR_T.png)
+![](https://github.com/altjerue/PypersPlots/blob/master/README_figs/sL_sR_T.png)
