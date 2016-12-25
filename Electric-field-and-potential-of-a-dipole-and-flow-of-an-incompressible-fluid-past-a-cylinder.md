@@ -5,7 +5,7 @@ import numpy as np
 import colorcet as cc
 import PypersPlots as pp
 
-fig,ax = pp.initPlot(ncols=2,fscale=1.5)
+fig,ax = pp.initPlot(ncols=2,fscale=1.3)
 
 ### Here we plot the electric potential and field ###
 a=0.2
@@ -28,7 +28,7 @@ EE = np.sqrt(Ex**2 + Ey**2)
 Ex = np.ma.masked_where((r1<=0.03)|(r2<=0.03), Ex)
 Ey = np.ma.masked_where((r1<=0.03)|(r2<=0.03), Ey)
 EE = np.ma.masked_where((r1<=0.03)|(r2<=0.03), EE)
-EQ = ax[0].quiver(x,y,Ex/EE,Ey/EE,EE,units='xy',pivot='mid',scale_units='width',cmap='terrain')
+EQ = ax[0].quiver(x,y,Ex/EE,Ey/EE,EE,units='xy',pivot='mid',scale_units='width',cmap=cc.cm['bgy'])
 EQcb = pp.setColorBar(EQ,fig,EQ.ax,cblabel=r'$|\mathbf{E}|$')
 
 pp.decor(ax[0],xlabel=r'$\mathcal{X}$', ylabel=r'$\mathcal{Y}$')
@@ -50,8 +50,8 @@ lines = np.linspace(0.1, 3., 10)
 lines = np.append(lines,-lines)
 lines.sort()
 pp.theContours(ax[1],x,y,psi,levs=lines,colors='r')
-stream = ax[1].streamplot(x,y,Ux/UU,Uy/UU,color=UU,linewidth=2,cmap=cc.cm['kbc'])
-streamCB = pp.setColorBar(stream.lines,fig,ax[1],cblabel='speed')
+stream = ax[1].streamplot(x,y,Ux/UU,Uy/UU,color=UU,linewidth=2,cmap=cc.cm['kbc'],arrowsize=1.5)
+streamCB = pp.setColorBar(stream.lines,fig,ax[1],cblabel=r'$|\mathbf{V}|$')
 pp.decor(ax[1],ylabel=r"$\mathcal{Y}$",xlabel=r"$\mathcal{X}$")
 
 lines = np.linspace(np.abs(phi).min()*40,np.abs(phi).max()/2, 7)
@@ -59,8 +59,7 @@ lines = np.append(lines,-lines)
 lines.sort()
 pp.theContours(ax[0],x,y,psi,levs=lines)
 
-pp.printer(fig,'fields and streams')
-
+pp.printer(fig,'fields_and_streams')
 ```
 
 ![](https://github.com/altjerue/PypersPlots/blob/master/README_figs/fields_and_streams.png)
