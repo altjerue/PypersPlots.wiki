@@ -3,17 +3,17 @@ The following example corresponds to data obtained from 1D internal shocks simul
 ``` python
 import numpy as np
 import PypersPlots as pp
+import extractor as ext
 from matplotlib.offsetbox import AnchoredText
 from matplotlib.patheffects import withStroke
 N = 150
 data = "sL_sR_T.dat"
 fname = data.split(".")[0]
-sL, sR, TFS = pp.dataExtract3col(data, N)
-sL, sR, TRS = pp.dataExtract3col(data, N, cols=(0,1,3))
+sL, sR, TFS = ext.dataExtract3col(data, N)
+sL, sR, TRS = ext.dataExtract3col(data, N, cols=(0,1,3))
 fig, grid = pp.initGrid(ncols=2,cbmode="single",fscale=1.25)
-
 for ax, T, title in zip(grid, [TFS, TRS], ['FS', 'RS']):
-    CM = pp.theGradient(ax, sL, sR, T, (1.0, 5e2))
+    CM = pp.theGradient(ax, sL, sR, T, (1.0, 5e2),LNorm=True)
     at = AnchoredText(title, loc=4, prop=dict(size=12),
                       pad=0., borderpad=0.5,
                       frameon=False)
